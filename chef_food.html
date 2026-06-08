@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Chef Food — Xiva, Xorazm | Семейное кафе</title>
+    <meta name="description"
+        content="Chef Food — Xiva, Xorazmda eng mazali shaverma, lavash, burger va kokteyillar. Buyurtma: @XIVAPOVAR">
+    <meta name="theme-color" content="#0e0c0a">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0e0c0a;
+            --surface: #1a1612;
+            --card: #221e19;
+            --accent: #f5a623;
+            --accent2: #e8521a;
+            --text: #f0ece4;
+            --muted: #8a8078;
+            --border: rgba(245, 166, 35, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        html { font-size: 16px; }
+        body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        @media(pointer:fine) {
+            .cursor-dot { width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .2s,height .2s; }
+            .cursor-circle { width:38px;height:38px;border:1.5px solid rgba(245,166,35,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s ease-out,width .3s,height .3s,border .3s; }
+            body.hovering .cursor-dot { width:44px;height:44px;background:rgba(245,166,35,0.12); }
+            body.hovering .cursor-circle { width:58px;height:58px;border:1.5px dashed var(--accent);animation:spin 3s linear infinite; }
+        }
+        @keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+        header { display:flex;justify-content:space-between;align-items:center;padding:.9rem 4%;background:rgba(14,12,10,0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:900;border-bottom:1px solid var(--border);gap:.5rem; }
+        .logo { display:flex;align-items:center;gap:.6rem;flex-shrink:0; }
+        .logo-icon { width:38px;height:38px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem; }
+        .logo-text { font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;line-height:1; }
+        .logo-text span { color:var(--accent); }
+        .logo-sub { font-size:0.55rem;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;display:block;margin-top:1px; }
+        nav ul { display:flex;gap:1.2rem;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.7px; }
+        nav ul li a { color:var(--muted);transition:color .3s;padding:.3rem 0;border-bottom:2px solid transparent; }
+        nav ul li a:hover { color:var(--accent);border-color:var(--accent); }
+        .menu-toggle { display:none;background:none;border:1px solid var(--border);font-size:1.4rem;color:var(--text);padding:4px 8px;border-radius:6px; }
+        .header-actions { display:flex;align-items:center;gap:.7rem;flex-shrink:0; }
+        .tg-header-btn { background:linear-gradient(135deg,#229ed9,#1a7fc1);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.5px;padding:8px 14px;border-radius:8px;display:flex;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s;white-space:nowrap; }
+        .tg-header-btn:hover { transform:translateY(-1px);box-shadow:0 4px 15px rgba(34,158,217,.4); }
+
+        .contact-bar { display:flex;justify-content:center;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:.7rem 4%;background:rgba(245,166,35,0.06);border-bottom:1px solid var(--border);font-size:.82rem; }
+        .contact-item { display:flex;align-items:center;gap:.4rem;color:var(--muted); }
+        .contact-item i { color:var(--accent); }
+        .contact-item a { color:var(--text);font-weight:700; }
+        .contact-item a:hover { color:var(--accent); }
+
+        .hero { min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 5%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(232,82,26,.13) 0%,transparent 65%),radial-gradient(ellipse at 80% 20%,rgba(245,166,35,.08) 0%,transparent 50%),var(--bg); }
+        .hero::before { content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(245,166,35,.03) 80px,rgba(245,166,35,.03) 81px),repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(245,166,35,.03) 80px,rgba(245,166,35,.03) 81px); }
+        .hero-content { position:relative;z-index:2;max-width:780px;width:100%; }
+        .hero-badge { display:inline-block;background:rgba(245,166,35,.15);border:1px solid var(--border);color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;padding:.35rem 1.1rem;border-radius:30px;margin-bottom:1.5rem; }
+        .hero h1 { font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,6.5rem);letter-spacing:4px;line-height:1;margin-bottom:1rem; }
+        .hero h1 .fire { color:var(--accent); }
+        .hero p { color:var(--muted);font-size:clamp(.9rem,2.5vw,1.1rem);max-width:560px;margin:0 auto 2rem;line-height:1.7; }
+        .hero-cta { display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap; }
+        .btn-primary { background:linear-gradient(135deg,var(--accent2),var(--accent));color:#111;font-weight:900;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;padding:13px 26px;border-radius:8px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:'Nunito',sans-serif; }
+        .btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,166,35,.35); }
+        .btn-secondary { background:none;color:var(--text);font-weight:700;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;padding:12px 24px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif; }
+        .btn-secondary:hover { border-color:var(--accent);color:var(--accent); }
+
+        .stats-bar { display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface); }
+        .stat { padding:1.2rem 2.5rem;text-align:center;border-right:1px solid var(--border);flex:1 1 120px; }
+        .stat:last-child { border-right:none; }
+        .stat-num { font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);letter-spacing:1px; }
+        .stat-label { font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px; }
+
+        .search-wrap { padding:2rem 4%;max-width:580px;margin:0 auto; }
+        .search-box { position:relative; }
+        .search-box i { position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted); }
+        .search-input { width:100%;padding:13px 18px 13px 46px;background:var(--surface);border:1.5px solid var(--border);border-radius:40px;color:var(--text);font-size:.92rem;font-family:'Nunito',sans-serif;outline:none;transition:all .3s; }
+        .search-input::placeholder { color:var(--muted); }
+        .search-input:focus { border-color:var(--accent);box-shadow:0 0 0 4px rgba(245,166,35,.1); }
+
+        .menu-wrap { padding:0 4% 6rem;max-width:1500px;margin:0 auto; }
+        .category-block { margin-bottom:4rem; }
+        .cat-title { font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.1rem);letter-spacing:3px;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:.7rem;margin-bottom:1.8rem; }
+        .cat-title i { color:var(--accent);font-size:1.4rem; }
+        .cat-title span.cnt { font-size:.9rem;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;letter-spacing:0; }
+        .food-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem; }
+
+        .food-card { background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:transform .3s,box-shadow .3s,border-color .3s;opacity:0;transform:translateY(18px);animation:fadeUp .5s forwards; }
+        .food-card:hover { transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:rgba(245,166,35,.3); }
+        @keyframes fadeUp { to { opacity:1;transform:translateY(0); } }
+        .food-img-box { position:relative;height:185px;overflow:hidden;background:#111; }
+        .food-img-box img { width:100%;height:100%;object-fit:cover;transition:transform .6s ease; }
+        .food-card:hover .food-img-box img { transform:scale(1.07); }
+        .food-badge { position:absolute;top:10px;left:10px;background:var(--accent2);color:#fff;padding:3px 11px;font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;border-radius:30px;z-index:2; }
+        .food-badge.hot { background:var(--accent);color:#111; }
+        .food-badge.duo { background:#2196f3; }
+        .food-badge.fresh { background:#27ae60; }
+        .food-info { padding:1.1rem 1.2rem; }
+        .food-info h3 { font-size:1.08rem;font-weight:800;margin-bottom:.35rem; }
+        .food-desc { color:var(--muted);font-size:.8rem;line-height:1.5;margin-bottom:.9rem;min-height:48px; }
+        .food-meta { display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:.85rem; }
+        .price-tag { font-size:1.1rem;font-weight:900;color:var(--accent); }
+        .portion-badge { font-size:.68rem;color:var(--muted);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px; }
+        .add-btn { background:none;border:none;color:var(--accent);font-weight:800;font-size:.8rem;display:flex;align-items:center;gap:4px;cursor:pointer;transition:transform .2s;font-family:'Nunito',sans-serif; }
+        .food-card:hover .add-btn { transform:translateX(4px); }
+
+        .lemon-banner { margin-bottom:1.5rem;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0d1b2a,#162032);border:1px solid rgba(0,200,255,.2);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap; }
+        .lemon-banner-text h3 { font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:#7ee8fa; }
+        .lemon-banner-text p { color:var(--muted);font-size:.85rem;margin-top:.3rem; }
+        .lemon-colors { display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem; }
+        .lemon-dot { width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.2); }
+
+        footer { background:var(--surface);border-top:1px solid var(--border);padding:2.5rem 5%;text-align:center; }
+        .footer-logo { font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:3px;margin-bottom:.4rem; }
+        .footer-logo span { color:var(--accent); }
+        .footer-links { display:flex;justify-content:center;gap:1.5rem;margin:1.2rem 0;flex-wrap:wrap; }
+        .footer-links a { color:var(--muted);font-size:.82rem;font-weight:600;transition:color .3s; }
+        .footer-links a:hover { color:var(--accent); }
+        .footer-social { display:flex;justify-content:center;gap:.8rem;margin-bottom:1.5rem; }
+        .social-btn { width:40px;height:40px;border-radius:9px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(--muted);transition:all .3s; }
+        .social-btn:hover { border-color:var(--accent);color:var(--accent);background:rgba(245,166,35,.08); }
+        .footer-copy { color:var(--muted);font-size:.75rem; }
+
+        @media(max-width:900px) {
+            nav ul { display:none;flex-direction:column;position:absolute;top:62px;left:0;width:100%;background:var(--surface);padding:1.2rem 4%;border-bottom:1px solid var(--border);gap:.7rem;z-index:800; }
+            nav ul.active { display:flex; }
+            .menu-toggle { display:block; }
+        }
+        @media(max-width:768px) {
+            .hero { min-height:60vh;padding:2.5rem 5%; }
+            .stat { flex:1 1 45%;border-right:none;border-bottom:1px solid var(--border); }
+        }
+        @media(max-width:600px) {
+            header { padding:.7rem 3%; }
+            .logo-text { font-size:1.4rem; }
+            .logo-sub { display:none; }
+            .tg-header-btn { font-size:.7rem;padding:7px 10px; }
+            .tg-header-btn span { display:none; }
+            .contact-bar { gap:.6rem;font-size:.72rem;padding:.6rem 3%; }
+            .hero { min-height:55vh;padding:2rem 4%; }
+            .hero h1 { font-size:clamp(2.8rem,13vw,4.5rem); }
+            .hero p { font-size:.88rem; }
+            .hero-badge { font-size:.62rem;letter-spacing:1.5px; }
+            .btn-primary,.btn-secondary { padding:11px 16px;font-size:.82rem;width:100%;justify-content:center;text-align:center; }
+            .hero-cta { flex-direction:column;align-items:center;gap:.7rem; }
+            .stat { padding:.9rem 1rem;flex:1 1 45%; }
+            .stat-num { font-size:1.5rem; }
+            .search-wrap { padding:1.2rem 4%; }
+            .menu-wrap { padding:0 3% 4rem; }
+            .cat-title { font-size:1.5rem; }
+            .food-grid { grid-template-columns:1fr 1fr;gap:.8rem; }
+            .food-img-box { height:130px; }
+            .food-info { padding:.8rem; }
+            .food-info h3 { font-size:.95rem; }
+            .food-desc { display:none; }
+            .price-tag { font-size:.95rem; }
+            .portion-badge { display:none; }
+            .add-btn { font-size:.72rem; }
+            .food-meta { padding-top:.7rem; }
+            .lemon-banner { flex-direction:column;gap:.8rem;padding:1rem; }
+            .lemon-banner-text h3 { font-size:1.3rem; }
+            footer { padding:2rem 4%; }
+        }
+        @media(max-width:380px) {
+            .food-grid { grid-template-columns:1fr; }
+            .food-img-box { height:180px; }
+            .food-desc { display:block; }
+            .portion-badge { display:inline-block; }
+            .hero h1 { font-size:3rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🍳</div>
+            <div>
+                <div class="logo-text">Chef <span>Food</span></div>
+                <span class="logo-sub">Семейное кафе</span>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#single">Yakka</a></li>
+                <li><a href="#duo">Juftlik</a></li>
+                <li><a href="#pekin">Pekin</a></li>
+                <li><a href="#lemonad">Коктейл</a></li>
+                <li><a href="#drinks">Ichimlik & Milkshake</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <a href="https://t.me/XIVAPOVAR" target="_blank" class="tg-header-btn"><i class="fa-brands fa-telegram"></i><span> Buyurtma</span></a>
+        </div>
+    </header>
+
+    <div class="contact-bar">
+        <div class="contact-item"><i class="fa-brands fa-telegram"></i><a href="https://t.me/XIVAPOVAR" target="_blank">@XIVAPOVAR</a></div>
+        <div class="contact-item"><i class="fa-solid fa-phone"></i><a href="tel:+998991161651">+998 99 116 16 51</a></div>
+        <div class="contact-item"><i class="fa-solid fa-phone"></i><a href="tel:+998991081651">+998 99 108 16 51</a></div>
+        <div class="contact-item"><i class="fa-brands fa-instagram"></i><a href="https://instagram.com/chef_food_khiva" target="_blank">@chef_food_khiva</a></div>
+        <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Kosmo Obod poliklinika yaqinida, Xiva</span></div>
+        <div class="contact-item" style="color:#4caf50;font-weight:800;"><i class="fa-solid fa-motorcycle" style="color:#4caf50;"></i><span>Yetkazib berish BEPUL 🛵</span></div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Xiva · Kosmo Obod · Семейное кафе ✦</div>
+            <h1>CHEF <span class="fire">FOOD</span></h1>
+            <p>Xiva, Kosmo Obod poliklinika yaqinida — eng mazali shaverma, lavash, burgerlar va rang-barang kokteyillar. 🛵 Yetkazib berish BEPUL!</p>
+            <div class="hero-cta">
+                <a href="#single" class="btn-primary"><i class="fa-solid fa-utensils"></i>&nbsp; Menyuni ko'rish</a>
+                <a href="https://t.me/XIVAPOVAR" target="_blank" class="btn-secondary"><i class="fa-brands fa-telegram"></i>&nbsp; Buyurtma berish</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Taom & Ichimlik</div></div>
+        <div class="stat"><div class="stat-num">5K</div><div class="stat-label">Eng arzon</div></div>
+        <div class="stat"><div class="stat-num">🌈</div><div class="stat-label">Rang kokteyillar</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Tabiiy mahsulot</div></div>
+    </div>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Qidirish: shaverma, kokteyil, cola...">
+        </div>
+    </div>
+
+    <main class="menu-wrap">
+
+        <div class="category-block" id="single">
+            <h2 class="cat-title"><i class="fa-solid fa-bowl-food"></i> Yakka Porsiya <span class="cnt">(1 kishi)</span></h2>
+            <div class="food-grid">
+                <div class="food-card" data-name="chizburger burger cheese">
+                    <div class="food-img-box"><span class="food-badge hot">Hit</span>
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Chizburger" loading="lazy"></div>
+                    <div class="food-info"><h3>Chizburger</h3><p class="food-desc">Yangi kotlet, eritilgan pishloq, sabzavotlar va maxsus sous.</p>
+                        <div class="food-meta"><span class="price-tag">45 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Chizburger\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="shaverma shawarma gosht lavash">
+                    <div class="food-img-box"><span class="food-badge hot">🔥 Hit</span>
+                        <img src="https://img.magnific.com/premium-psd/delicious-gyro-wrap-with-tzatziki-sauce-fresh-ingredients-savory-flavors_1280212-9163.jpg?semt=ais_hybrid" alt="Shaverma" loading="lazy"></div>
+                    <div class="food-info"><h3>Shaverma</h3><p class="food-desc">Grillda pishirilgan go'sht, yangi sabzavotlar va maxsus sous.</p>
+                        <div class="food-meta"><span class="price-tag">30 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Shaverma\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="lavash classic klassik roll wrap">
+                    <div class="food-img-box"><span class="food-badge">Klassik</span>
+                        <img src="https://www.koolinar.ru/all_image/article/5/5067/article-66b420e4-13aa-4605-bfbd-6447f666225c_large.png" alt="Lavash Classic" loading="lazy"></div>
+                    <div class="food-info"><h3>Lavash Classic</h3><p class="food-desc">Yupqa lavash, go'sht, yangi sabzavotlar va kremli sous.</p>
+                        <div class="food-meta"><span class="price-tag">38 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Lavash Classic\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="lavash bbq barbekyu grill">
+                    <div class="food-img-box"><span class="food-badge hot">BBQ</span>
+                        <img src="https://eda.yandex.ru/images/3502728/6017c3a6c923010a1cec59d1df3a2fb4-400x400.jpeg" alt="Lavash BBQ" loading="lazy"></div>
+                    <div class="food-info"><h3>Lavash BBQ</h3><p class="food-desc">Tutun hidi kelgan barbekyu go'shti va o'tkir BBQ sous.</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Lavash BBQ\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="uzb gamburg uzbek burger milliy">
+                    <div class="food-img-box"><span class="food-badge" style="background:#9b59b6;">O'zbek</span>
+                        <img src="https://avatars.mds.yandex.net/get-altay/15467240/2a000001967dbed6a3920b6992067293eea8/orig" alt="UZB Gamburg" loading="lazy"></div>
+                    <div class="food-info"><h3>UZB Gamburg</h3><p class="food-desc">Milliy ziravorlar bilan tayyorlangan to'yimli o'zbek burgeri.</p>
+                        <div class="food-meta"><span class="price-tag">47 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ UZB Gamburg\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block" id="duo">
+            <h2 class="cat-title"><i class="fa-solid fa-people-group"></i> Juftlik Set <span class="cnt">(2 kishi)</span></h2>
+            <div class="food-grid">
+                <div class="food-card" data-name="xod dog hot dog 2x juftlik">
+                    <div class="food-img-box"><span class="food-badge duo">2× SET</span>
+                        <img src="https://avatars.mds.yandex.net/i?id=5fa30788136d273fc790fe1302a91b60_l-5314093-images-thumbs&n=13" alt="Hot Dog 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Xod Dog 2×</h3><p class="food-desc">Ikki nafar uchun yangi pishirilgan sosiskali hot dog.</p>
+                        <div class="food-meta"><span class="price-tag">15 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Xod Dog 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="shaverma 2x juftlik gosht">
+                    <div class="food-img-box"><span class="food-badge duo">2× SET</span>
+                        <img src="https://avatars.mds.yandex.net/i?id=7c51a74b5d6f853d929514c83270f8c9_l-5387132-images-thumbs&n=13" alt="Shaverma 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Shaverma 2×</h3><p class="food-desc">Ikki dona katta shaverma — sevganlaringiz bilan ulashing!</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Shaverma 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="lavash 2x juftlik klassik">
+                    <div class="food-img-box"><span class="food-badge duo">2× SET</span>
+                        <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500&q=80" alt="Lavash 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Lavash 2×</h3><p class="food-desc">Ikki dona klassik lavash roll — oilaviy ovqat uchun ideal.</p>
+                        <div class="food-meta"><span class="price-tag">45 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Lavash 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="lavash bbq 2x juftlik barbekyu">
+                    <div class="food-img-box"><span class="food-badge duo">2× BBQ</span>
+                        <img src="https://static.tildacdn.com/tild6364-6432-4935-b136-353133623065/5d33385c9475fcdff13b.png" alt="Lavash BBQ 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Lavash BBQ 2×</h3><p class="food-desc">Ikki dona BBQ lavash — tutun hidi va barbekyu sousi.</p>
+                        <div class="food-meta"><span class="price-tag">40 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Lavash BBQ 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block" id="pekin">
+            <h2 class="cat-title"><i class="fa-solid fa-drumstick-bite"></i> Pekin Seriya <span class="cnt">(Tovuq & Go'sht)</span></h2>
+            <div class="food-grid">
+                <div class="food-card" data-name="xod pekin tovuq chicken">
+                    <div class="food-img-box"><span class="food-badge">Tovuq</span>
+                        <img src="image copy 3.png" alt="Pekin Tovuq" loading="lazy"></div>
+                    <div class="food-info"><h3>Xod Pekin Tovuq</h3><p class="food-desc">Pekin usulida pishirilgan tovuq go'shti va nozik pekin sousi.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Xod Pekin Tovuq\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="xod pekin gosht mol beef">
+                    <div class="food-img-box"><span class="food-badge hot">Mol go'sht</span>
+                        <img src="image copy 5.png" alt="Pekin Gosht" loading="lazy"></div>
+                    <div class="food-info"><h3>Xod Pekin Go'sht</h3><p class="food-desc">Mol go'shtidan tayyorlangan pekin stili hot dog.</p>
+                        <div class="food-meta"><span class="price-tag">28 000 UZS</span><span class="portion-badge">1 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Xod Pekin Gosht\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="pekin tovuq 2x chicken duo">
+                    <div class="food-img-box"><span class="food-badge duo">2× SET</span>
+                        <img src="image copy 3.png" alt="Pekin Tovuq 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Pekin Tovuq 2×</h3><p class="food-desc">Ikki dona pekin tovuqli hot dog — do'stlar bilan.</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Pekin Tovuq 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="pekin gosht 2x mol duo">
+                    <div class="food-img-box"><span class="food-badge duo">2× SET</span>
+                        <img src="image copy 4.png" alt="Pekin Gosht 2x" loading="lazy"></div>
+                    <div class="food-info"><h3>Pekin Go'sht 2×</h3><p class="food-desc">Ikki dona mol go'shtli pekin hot dog.</p>
+                        <div class="food-meta"><span class="price-tag">38 000 UZS</span><span class="portion-badge">2 dona</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Pekin Gosht 2x\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="kartoshka fri french fries potato">
+                    <div class="food-img-box"><span class="food-badge">Qo'shimcha</span>
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&q=80" alt="Kartoshka Fri" loading="lazy"></div>
+                    <div class="food-info"><h3>Kartoshka Fri</h3><p class="food-desc">Oltin rangga qovurilgan mazali kartoshka fri.</p>
+                        <div class="food-meta"><span class="price-tag">15 000 UZS</span><span class="portion-badge">1 porsiya</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Kartoshka Fri\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block" id="lemonad">
+            <h2 class="cat-title"><i class="fa-solid fa-droplet"></i> Rang-barang Коктейллар <span class="cnt">(Har xil rang & ta'm)</span></h2>
+            <div class="lemon-banner">
+                <div style="font-size:2.5rem;">🌈</div>
+                <div class="lemon-banner-text">
+                    <h3>CHEF FOOD КОКТЕЙЛЛАРИ</h3>
+                    <p>Ko'z ko'rgan rang, burun sezgan xushbo'y ta'm — har biri alohida mevadan tayyorlangan kokteyil</p>
+                    <div class="lemon-colors">
+                        <div class="lemon-dot" style="background:#00bfff;"></div>
+                        <div class="lemon-dot" style="background:#aaff00;"></div>
+                        <div class="lemon-dot" style="background:#ff1744;"></div>
+                        <div class="lemon-dot" style="background:#e040fb;"></div>
+                        <div class="lemon-dot" style="background:#ff6d00;"></div>
+                        <div class="lemon-dot" style="background:#ff80ab;"></div>
+                    </div>
+                </div>
+                <div style="margin-left:auto;text-align:right;">
+                    <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);">25 000</div>
+                    <div style="font-size:.75rem;color:var(--muted);">UZS / 1 dona</div>
+                </div>
+            </div>
+            <div class="food-grid">
+                <div class="food-card" data-name="ko'k blyuberri blueberry kokteyil">
+                    <div class="food-img-box"><span class="food-badge" style="background:#0288d1;">💙 Ko'k</span>
+                        <img src="image.png" alt="Ko'k Коктейл" loading="lazy" style="filter:hue-rotate(200deg) saturate(1.4);"></div>
+                    <div class="food-info"><h3>Ko'k Коктейл</h3><p class="food-desc">Blyuberri va nanadan tayyorlangan musaffo ko'k rang kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Ko\'k Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="yashil limon nana mint kokteyil">
+                    <div class="food-img-box"><span class="food-badge" style="background:#2e7d32;">💚 Yashil</span>
+                        <img src="image.png" alt="Yashil Коктейл" loading="lazy" style="filter:hue-rotate(100deg) saturate(1.5);"></div>
+                    <div class="food-info"><h3>Yashil Коктейл</h3><p class="food-desc">Yangi nana va limondan siqilgan, tetiklashtiruvchi kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Yashil Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="qizil qulupnay strawberry kokteyil gilos">
+                    <div class="food-img-box"><span class="food-badge" style="background:#c62828;">❤️ Qizil</span>
+                        <img src="image copy 2.png" alt="Qizil Коктейл" loading="lazy" style="filter:hue-rotate(330deg) saturate(1.6);"></div>
+                    <div class="food-info"><h3>Qizil Коктейл</h3><p class="food-desc">Yangi qulupnay va gilosdan tayyorlangan to'q qizil rang kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Qizil Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="binafsha uzum grape kokteyil violet">
+                    <div class="food-img-box"><span class="food-badge" style="background:#6a1b9a;">💜 Binafsha</span>
+                        <img src="image.png" alt="Binafsha Коктейл" loading="lazy" style="filter:hue-rotate(270deg) saturate(1.4);"></div>
+                    <div class="food-info"><h3>Binafsha Коктейл</h3><p class="food-desc">Tok uzumi va lavandadan tayyorlangan nozik binafsha rang kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Binafsha Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="apelsin orange kokteyil sariq portakal">
+                    <div class="food-img-box"><span class="food-badge" style="background:#e65100;">🧡 Apelsin</span>
+                        <img src="image.png" alt="Apelsin Коктейл" loading="lazy"></div>
+                    <div class="food-info"><h3>Apelsin Коктейл</h3><p class="food-desc">Yangi siqilgan apelsin va zanjabil — vitaminga boy kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Apelsin Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="pushti qovun tarvuz kokteyil watermelon">
+                    <div class="food-img-box"><span class="food-badge" style="background:#c2185b;">🩷 Pushti</span>
+                        <img src="image copy.png" alt="Pushti Коктейл" loading="lazy" style="filter:saturate(1.3);"></div>
+                    <div class="food-info"><h3>Pushti Коктейл</h3><p class="food-desc">Tarvuz va qulupnaydan tayyorlangan shirin pushti rang kokteyil.</p>
+                        <div class="food-meta"><span class="price-tag">25 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Pushti Коктейл\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block" id="drinks">
+            <h2 class="cat-title"><i class="fa-solid fa-bottle-water"></i> Ichimliklar <span class="cnt">(Gazli & Gazlanmagan)</span></h2>
+            <div class="food-grid">
+                <div class="food-card" data-name="babul tea choy bubble boba sut kokteyil">
+                    <div class="food-img-box"><span class="food-badge hot">🧋 Babul Tea</span>
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/032/412/751/small_2x/plastic-cups-of-different-tasty-bubble-tea-on-wooden-background-generative-ai-free-photo.jpg" alt="Babul Tea" loading="lazy"></div>
+                    <div class="food-info"><h3>Babul Tea</h3><p class="food-desc">Taigi boba/babul choy — sut bazasida turli xil ta'm va shisha marjonlar bilan.</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Babul Tea\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="coca cola kola gazli qora soda">
+                    <div class="food-img-box"><span class="food-badge" style="background:#c0392b;">🥤 Cola</span>
+                        <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500&q=80" alt="Coca Cola" loading="lazy"></div>
+                    <div class="food-info"><h3>Coca-Cola</h3><p class="food-desc">Klassik sovuq Coca-Cola — muzli va gazli, har qanday taomga mos.</p>
+                        <div class="food-meta"><span class="price-tag">8 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Coca-Cola\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="pepsi gazli ko'k soda sovuq">
+                    <div class="food-img-box"><span class="food-badge" style="background:#1565c0;">🔵 Pepsi</span>
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Pepsi" loading="lazy"></div>
+                    <div class="food-info"><h3>Pepsi</h3><p class="food-desc">Sovuq Pepsi Cola — muzlatgichdan yangi chiqarilgan.</p>
+                        <div class="food-meta"><span class="price-tag">8 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Pepsi\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="fanta apelsin orange gazli sariq soda">
+                    <div class="food-img-box"><span class="food-badge" style="background:#e67e22;">🍊 Fanta</span>
+                        <img src="https://avatars.mds.yandex.net/i?id=d2d4a8af7e4cbd1ccbbf407f53be62d2_l-5870148-images-thumbs&n=13" alt="Fanta" loading="lazy"></div>
+                    <div class="food-info"><h3>Fanta</h3><p class="food-desc">Yorqin apelsin ta'mi va gazli effekti bilan mashxur Fanta.</p>
+                        <div class="food-meta"><span class="price-tag">8 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Fanta\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="sprite limon lime gazli yashil oq soda">
+                    <div class="food-img-box"><span class="food-badge" style="background:#27ae60;">💚 Sprite</span>
+                        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=500&q=80" alt="Sprite" loading="lazy"></div>
+                    <div class="food-info"><h3>Sprite</h3><p class="food-desc">Limon-laym ta'midagi muzdek gazli ichimlik.</p>
+                        <div class="food-meta"><span class="price-tag">8 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Sprite\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="ark tea arktea sovuq choy limon ice tea">
+                    <div class="food-img-box"><span class="food-badge" style="background:#00897b;">🍋 Ice Tea</span>
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80" alt="Ark Tea" loading="lazy"></div>
+                    <div class="food-info"><h3>Ark Tea</h3><p class="food-desc">Limon va choy ekstrakti bilan boyitilgan muzdek tetiklashtiruvchi ichimlik.</p>
+                        <div class="food-meta"><span class="price-tag">9 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Ark Tea\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="fuse tea fuzetea shaftoli peach sovuq choy ice">
+                    <div class="food-img-box"><span class="food-badge" style="background:#e91e8c;">🍑 Fuse Tea</span>
+                        <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=500&q=80" alt="Fuse Tea" loading="lazy"></div>
+                    <div class="food-info"><h3>Fuse Tea Shaftoli</h3><p class="food-desc">Tabiiy shaftoli ta'mi va sovuq choy — yozgi eng sevimli ichimlik.</p>
+                        <div class="food-meta"><span class="price-tag">10 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Fuse Tea Shaftoli\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="apelsin sharbat juice fresh siqilgan tabiiy">
+                    <div class="food-img-box"><span class="food-badge fresh">100% Fresh</span>
+                        <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=80" alt="Apelsin Juice" loading="lazy"></div>
+                    <div class="food-info"><h3>Apelsin Sharbati</h3><p class="food-desc">Hech qanday shakarsiz yangi siqilgan apelsin sharbati.</p>
+                        <div class="food-meta"><span class="price-tag">22 000 UZS</span><span class="portion-badge">0.4 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Apelsin Sharbati\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="mineral suv gazli gazsiz toza ichimlik water">
+                    <div class="food-img-box"><span class="food-badge" style="background:#0288d1;">💧 Suv</span>
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500&q=80" alt="Mineral Suv" loading="lazy"></div>
+                    <div class="food-info"><h3>Mineral Suv</h3><p class="food-desc">Tabiiy tog' buloqlaridan qadoqlangan muzdek toza mineral suv.</p>
+                        <div class="food-meta"><span class="price-tag">5 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Mineral Suv\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="milkshake qulupnay strawberry sut sheyker milk shake">
+                    <div class="food-img-box"><span class="food-badge hot">🍓 Milkshake</span>
+                        <img src="https://i.pinimg.com/736x/67/f1/4f/67f14fd0c79a25cf50400cb10aa462f5.jpg" alt="Milkshake Qulupnay" loading="lazy"></div>
+                    <div class="food-info"><h3>Milkshake Qulupnay</h3><p class="food-desc">Yangi qulupnaydan qaymaqli va shirin muzqaymoqli kokteyil!</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Milkshake Qulupnay\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="milkshake mango tropical sut sheyker milk shake">
+                    <div class="food-img-box"><span class="food-badge" style="background:#f39c12;">🥭 Milkshake</span>
+                        <img src="https://i.ytimg.com/vi/rDBEpO_Kqvo/maxresdefault.jpg" alt="Milkshake Mango" loading="lazy"></div>
+                    <div class="food-info"><h3>Milkshake Mango</h3><p class="food-desc">Tropik mango va qaymaqdan tayyorlangan shirin sariq rang milkshake.</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Milkshake Mango\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+                <div class="food-card" data-name="milkshake shokolad chocolate kakao sut sheyker milk shake">
+                    <div class="food-img-box"><span class="food-badge" style="background:#5d4037;">🍫 Milkshake</span>
+                        <img src="https://i.pinimg.com/736x/b2/23/2c/b2232c65ba40948f1bdcae7205b0ceae.jpg" alt="Milkshake Shokolad" loading="lazy"></div>
+                    <div class="food-info"><h3>Milkshake Shokolad</h3><p class="food-desc">Quyuq kakao va qaymaqli muzqaymoq — shokoladsevarlar uchun!</p>
+                        <div class="food-meta"><span class="price-tag">35 000 UZS</span><span class="portion-badge">0.5 L</span><a href="#" onclick="window.open('https://t.me/XIVAPOVAR?text='+encodeURIComponent('🍽️ Buyurtma — Chef Food\n\n▪️ Milkshake Shokolad\n\n📍 Xiva, Kosmo Obod'),'_blank');return false;" class="add-btn"><i class="fa-brands fa-telegram"></i> Buyurtma</a></div></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">Chef <span>Food</span></div>
+        <p style="color:var(--muted);font-size:.82rem;margin-bottom:1.2rem;">Семейное кафе · Xiva, Xorazm viloyati</p>
+        <div class="footer-social">
+            <a href="https://t.me/XIVAPOVAR" target="_blank" class="social-btn"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://instagram.com/chef_food_khiva" target="_blank" class="social-btn" style="border-color:rgba(225,48,108,0.3);"><i class="fa-brands fa-instagram" style="color:#e1306c;"></i></a>
+            <a href="tel:+998991161651" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <p style="color:var(--muted);font-size:.75rem;margin-bottom:1rem;">📍 Kosmo Obod poliklinika yaqinida, Xiva · 🛵 Yetkazib berish BEPUL</p>
+        <div class="footer-links">
+            <a href="#single">Yakka</a>
+            <a href="#duo">Juftlik</a>
+            <a href="#pekin">Pekin</a>
+            <a href="#lemonad">Коктейл</a>
+            <a href="#drinks">Ichimlik & Milkshake</a>
+        </div>
+        <p class="footer-copy">© 2025 Chef Food · Xiva · Barcha huquqlar himoyalangan</p>
+    </footer>
+
+    <script>
+        if(window.matchMedia('(pointer:fine)').matches){
+            const dot=document.querySelector('.cursor-dot');
+            const circle=document.querySelector('.cursor-circle');
+            if(dot&&circle){
+                window.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';circle.style.left=e.clientX+'px';circle.style.top=e.clientY+'px';});
+                document.querySelectorAll('a,button,.food-card').forEach(el=>{el.addEventListener('mouseover',()=>document.body.classList.add('hovering'));el.addEventListener('mouseout',()=>document.body.classList.remove('hovering'));});
+            }
+        }
+        document.getElementById('menuToggle').addEventListener('click',()=>document.querySelector('.nav-links').classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('active')));
+        document.getElementById('searchInput').addEventListener('input',e=>{
+            const val=e.target.value.toLowerCase().trim();
+            document.querySelectorAll('.food-card').forEach(c=>{c.style.display=(val===''||c.dataset.name.includes(val))?'':'none';});
+            document.querySelectorAll('.category-block').forEach(b=>{const vis=[...b.querySelectorAll('.food-card')].filter(c=>c.style.display!=='none');b.style.display=vis.length===0?'none':'';});
+        });
+        const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){e.target.style.animationDelay=(i*0.07)+'s';e.target.style.animationPlayState='running';}});},{threshold:0.08});
+        document.querySelectorAll('.food-card').forEach(c=>{c.style.animationPlayState='paused';obs.observe(c);});
+    </script>
+</body>
+</html>
